@@ -1,6 +1,7 @@
 import time
 import cProfile
 import random
+import numpy as np
 
 # Constantes físicas
 GRAVEDAD = 9.81
@@ -14,14 +15,14 @@ def calcular_telemetria(id_p, x0, y0, h0, v0x, v0y, t):
     
     return {
         'id': id_p,
-        't': round(t, 2),
-        'x': round(x, 2),
-        'y': round(y, 2),
-        'z': max(0, round(z, 2)) # Evitamos z negativa
+        't': t,
+        'x': x,
+        'y': y,
+        'z': max(0, z) # Evitamos z negativa
     }
 
 def simulacion_enjambre(n_drones, dt=0.01):
-    base_datos_telemetria = []
+    base_datos_telemetria =np.array([])
     
     for i in range(n_drones):
         # Condiciones iniciales aleatorias para cada dron
@@ -35,12 +36,13 @@ def simulacion_enjambre(n_drones, dt=0.01):
         # Bucle de caída libre
         while z > 0:
             registro = calcular_telemetria(i, x0, y0, h0, v0x, v0y, t)
-            base_datos_telemetria.append(registro)
+            base_datos_telemetria.np.append(registro)
             
             z = registro['z']
             t += dt
             
     return base_datos_telemetria
+
 
 if __name__ == "__main__":
     # 1 y 2. Medición global para el caso grande (¡Cuidado con la RAM!)
